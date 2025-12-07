@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Upload - StreamHub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">StreamHub</span>
+      </div>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/upload.html" class="nav-link active">Upload</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content" style="margin-left:0; padding-top:40px;">
+    <section style="max-width:900px; margin:40px auto;">
+      <h2>Upload a Video</h2>
+      <p class="" style="color:var(--text-secondary); margin-bottom: 20px;">Select an MP4 or other video file to upload. Files are stored locally in the server's `uploads/` folder.</p>
+      <form id="uploadForm">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <input type="text" id="title" placeholder="Video title" required style="padding:10px; background:var(--bg-tertiary); border:1px solid var(--border-color); color:var(--text-primary); border-radius:4px;">
+          <input type="text" id="channel" placeholder="Channel name" style="padding:10px; background:var(--bg-tertiary); border:1px solid var(--border-color); color:var(--text-primary); border-radius:4px;">
+          <input type="text" id="category" placeholder="Category ( Mommy Milfs  )" style="padding:10px; background:var(--bg-tertiary); border:1px solid var(--border-color); color:var(--text-primary); border-radius:4px;">
+          <textarea id="description" placeholder="Description" rows="4" style="padding:10px; background:var(--bg-tertiary); border:1px solid var(--border-color); color:var(--text-primary); border-radius:4px;"></textarea>
+          <input type="file" id="videoFile" accept="video/*" required>
+          <input type="password" id="adminKey" placeholder="Admin key (required to upload)" style="padding:10px; background:var(--bg-tertiary); border:1px solid var(--border-color); color:var(--text-primary); border-radius:4px;">
+          <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn-primary">Upload</button>
+            <a href="/" class="btn-like" style="display:inline-flex; align-items:center;">← Back</a>
+          </div>
+          <div id="uploadStatus" style="color:var(--text-secondary);"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+  document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const file = document.getElementById('videoFile').files[0];
+    if (!file) return alert('Please choose a file');
+    const form = new FormData();
+    form.append('video', file);
+    form.append('title', document.getElementById('title').value);
+    form.append('channel', document.getElementById('channel').value);
+    form.append('description', document.getElementById('description').value);
+    form.append('category', document.getElementById('category').value || 'uncategorized');
+    const status = document.getElementById('uploadStatus');
+    status.textContent = 'Uploading...';
+    try {
+      const adminKey = document.getElementById('adminKey').value.trim();
+      if (!adminKey) return alert('Admin key is required to upload');
+      const res = await fetch('/api/upload', { method: 'POST', body: form, headers: { 'x-api-key': adminKey } });
+      if (!res.ok) throw new Error('Upload failed');
+      const data = await res.json();
+      if (data && data.success) {
+        status.textContent = 'Upload successful — video id: ' + data.id + '. Redirecting to home...';
+        setTimeout(() => location.href = '/', 1500);
+      } else {
+        status.textContent = 'Upload finished with unexpected response';
+      }
+    } catch (err) {
+      console.error(err);
+      status.textContent = 'Upload failed: ' + err.message;
+    }
+  });
+  </script>
+</body>
+</html>

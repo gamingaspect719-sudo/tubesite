@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamHub - Video Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">▶</span>
+                <span class="logo-text">StreamHub</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search videos...">
+                <button id="searchBtn">Search</button>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">Categories</a>
+                <a href="#" class="nav-link">Trending</a>
+                <a href="/upload.html" class="nav-link">Upload</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-section">
+            <h3>Categories</h3>
+            <a href="#" class="category-link" data-category="all">All</a>
+            <a href="#" class="category-link" data-category="education">NEW</a>
+            <a href="#" class="category-link" data-category="entertainment">MOST VIEWED</a>
+            <a href="#" class="category-link" data-category="music">HOTS</a>
+            <a href="#" class="category-link" data-category="sports">INDIAN</a>
+            <a href="#" class="category-link" data-category="tutorial">AMERICANS</a>
+        </div>
+        <div class="sidebar-section">
+            <h3>Trending</h3>
+            <div class="trending-item">
+                <div class="trending-thumb">🔥</div>
+                <div class="trending-info">
+                    <p class="trending-title">Top Watched</p>
+                    <p class="trending-count">2.5M views</p>
+                </div>
+            </div>
+            <div class="trending-item">
+                <div class="trending-thumb">⭐</div>
+                <div class="trending-info">
+                    <p class="trending-title">Most Liked</p>
+                    <p class="trending-count">1.2M likes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to StreamHub</h1>
+                <p>Your premium video streaming platform</p>
+                <button class="btn-primary">Start Watching</button>
+            </div>
+        </section>
+
+        <!-- Featured Video Section -->
+        <section class="featured-section">
+            <h2>Featured Content</h2>
+            <div class="featured-video">
+                <div class="video-player">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M11.596 8.697l-6.363-3.692c-.54-.313-1.233.066-1.233.697v7.384c0 .63.692 1.01 1.233.697l6.363-3.692a.802.802 0 0 0 0-1.393z'/%3E%3C/svg%3E" alt="Play" class="play-icon">
+                    <video id="featuredVideo" width="100%" height="500">
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+                <div class="featured-info">
+                    <h3 id="featuredTitle">Featured Video</h3>
+                    <p id="featuredDesc">Watch our latest featured content</p>
+                    <div class="featured-stats">
+                        <span>👁️ <span id="featuredViews">0</span> views</span>
+                        <span>👍 <span id="featuredLikes">0</span> likes</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Videos Grid -->
+        <section class="videos-section">
+            <h2>Popular Videos</h2>
+            <div class="videos-grid" id="videosGrid">
+                <!-- Videos will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <p>No videos found. Try another search.</p>
+        </div>
+    </main>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-video">
+                <video id="modalVideo" width="100%" height="600" controls>
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+            <div class="modal-info">
+                <h2 id="modalTitle">Video Title</h2>
+                <div class="modal-stats">
+                    <span>👁️ <span id="modalViews">0</span> views</span>
+                    <span>👍 <span id="modalLikes">0</span> likes</span>
+                </div>
+                <p id="modalDesc">Video description goes here</p>
+                <div class="modal-buttons">
+                    <button class="btn-like">👍 Like</button>
+                    <button class="btn-share">📤 Share</button>
+                    <button class="btn-download">📥 Download</button>
+                    <button class="btn-delete-admin">🗑️ Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
